@@ -18,5 +18,8 @@ jobs:
       - name: Checkout action
         uses: actions/checkout@v4
       - name: Run script
+        env:
+          TAG1: ${{ github.event.inputs.tag1 }}
+          TAG2: ${{ github.event.inputs.tag2 }}
         run: |
-          ./github-support/list-contributors.sh ${{ github.event.inputs.tag1 }} ${{ github.event.inputs.tag2 }}
+          ./github-support/list-contributors.sh "$TAG1" "$TAG2"

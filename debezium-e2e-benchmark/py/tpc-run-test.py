@@ -156,7 +156,7 @@ def main(argv):
 
     print('get status tpc connector')
     resp = requests.get(
-        'http://' + tpcconfig['debezium.connect.server'] + '/connectors/tpc-connector/status',  verify=False)
+        'http://' + tpcconfig['debezium.connect.server'] + '/connectors/tpc-connector/status')
     print(resp.content)
     print(resp.status_code)
     retvalue = json.loads(resp.content)
@@ -165,7 +165,7 @@ def main(argv):
     print('============')
 
     resp = requests.delete(
-        'http://' + tpcconfig['debezium.connect.server'] + '/connectors/tpc-connector',  verify=False)
+        'http://' + tpcconfig['debezium.connect.server'] + '/connectors/tpc-connector')
     print(resp.content)
     print(resp.status_code)
     if (resp.status_code == 404):
@@ -207,7 +207,7 @@ def main(argv):
         # start tpc connector
         print('start tpc connector')
         resp = requests.post(
-            'http://' + tpcconfig['debezium.connect.server'] + '/connectors', headers={'content-type': 'application/json'}, data=json.dumps(config), verify=False)
+            'http://' + tpcconfig['debezium.connect.server'] + '/connectors', headers={'content-type': 'application/json'}, data=json.dumps(config))
         print(resp.content)
         print(resp.status_code)
         retvalue = json.loads(resp.content)
@@ -216,7 +216,7 @@ def main(argv):
         while resp.status_code > 200:
             print('get status tpc connector')
             resp = requests.get(
-                'http://' + tpcconfig['debezium.connect.server'] + '/connectors/tpc-connector/status',  verify=False)
+                'http://' + tpcconfig['debezium.connect.server'] + '/connectors/tpc-connector/status')
             print(resp.content)
             print(resp.status_code)
             retvalue = json.loads(resp.content)
